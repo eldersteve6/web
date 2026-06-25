@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff List</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Staff Dashboard</h1>
+
+        <div class="top-actions">
+
+            <!-- SEARCH FORM -->
+            <form method="GET" action="/staff/list">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search staff..."
+                    class="search-box"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="/staff/new">
+                <button type="button">Add New Staff</button>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- STAFF GRID -->
+    <div class="grid">
+
+        {{if .}}
+            {{range .}}
+
+            <div class="card">
+
+                <!-- STAFF PHOTO -->
+                <div class="avatar">
+                    {{if .PhotoURL}}
+                        <img src="{{.PhotoURL}}" alt="Staff Avatar">
+                    {{else}}
+                        <img src="/static/images/default-avatar.png" alt="Staff Avatar">
+                    {{end}}
+                </div>
+
+                <!-- STAFF DETAILS -->
+                <h3>{{.FirstName}} {{.LastName}}</h3>
+
+                <p><strong>DOB:</strong> {{.DateOfBirth}}</p>
+                <p><strong>State:</strong> {{.State}}</p>
+                <p><strong>LGA:</strong> {{.LGA}}</p>
+                <p><strong>Education:</strong> {{.EducationLevel}}</p>
+
+                <!-- DEPARTMENT -->
+                <div class="department-badge">
+                    {{.DepartmentName}}
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="actions">
+
+                    <a href="/staff/edit?id={{.ID}}">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    <form action="/staff/delete" method="POST">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit">Delete</button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            {{end}}
+        {{else}}
+
+            <div class="card">
+                <p>No staff found.</p>
+            </div>
+
+        {{end}}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Department</title>
+</head>
+<body>
+
+    <h1>Add Department</h1>
+
+    <form action="/departments/create" method="POST">
+
+        <label>Department Name</label>
+        <br><br>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Department Name"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Create Department
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/departments">
+        View Departments
+    </a>
+
+</body>
+</html>

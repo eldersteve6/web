@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Staff</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Staff</h1>
+
+    <form action="/staff/update" method="POST">
+
+        <input type="hidden" name="id" value="{{.ID}}">
+
+        <input type="text" name="first_name" value="{{.FirstName}}" required>
+        <input type="text" name="last_name" value="{{.LastName}}" required>
+
+        <input type="date" name="date_of_birth" value="{{.DateOfBirth}}" required>
+
+        <input type="text" name="state" value="{{.State}}" required>
+        <input type="text" name="lga" value="{{.LGA}}" required>
+
+        <input type="text" name="education_level" value="{{.EducationLevel}}" required>
+
+        <input type="text" name="photo_url" value="{{.PhotoURL}}">
+
+        <button type="submit">Update Staff</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
